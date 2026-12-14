@@ -13,7 +13,8 @@ import (
 	"net/http"
 )
 
-func main() {
+// App собирает маршруты и middleware для основного сервера и HTTP-тестов.
+func App() http.Handler {
 
 	conf := configs.LoadConfig()
 	if conf.Auth.Secret == "" || conf.Auth.Secret == " " {
@@ -56,21 +57,26 @@ func main() {
 		Config:         conf,
 	})
 
+	// Запускаем один цикл чтения событий на весь сервер.
+	go statService.AddClick()
+
 	//Middlewares
 	stack := middleware.Chain(
 		middleware.CORS,
 		middleware.Logging,
 	)
+	return stack(router)
+}
+
+func main() {
+	app := App()
 
 	server := http.Server{
 		Addr:    ":8081",
-		Handler: stack(router),
+		Handler: app,
 	}
 
 	fmt.Println("server is listening on port: 8081")
-
-	// Запускаем один цикл чтения событий на весь сервер.
-	go statService.AddClick()
 
 	error := server.ListenAndServe()
 	if error != nil {

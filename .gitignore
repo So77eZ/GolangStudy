@@ -2,6 +2,7 @@
 data.json
 **/.env
 ./env
+/cmd/.env
 
 *.vault
 *.vault.*.bak
