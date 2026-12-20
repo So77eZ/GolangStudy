@@ -6,6 +6,7 @@ import (
 	"testing"
 )
 
+// MockUserRepository имитирует репозиторий со свободными именем и email.
 type MockUserRepository struct {
 }
 
@@ -26,6 +27,7 @@ func (repo *MockUserRepository) GetByName(name string) (*user.User, error) {
 	return nil, nil // Mock implementation, returning nil to simulate no existing user
 }
 
+// TestAuthRegisterSuccess проверяет, что регистрация возвращает переданный email без ошибки.
 func TestAuthRegisterSuccess(t *testing.T) {
 	const initialEmail = "a@a.ru"
 	authService := auth.NewAuthService(&MockUserRepository{})
