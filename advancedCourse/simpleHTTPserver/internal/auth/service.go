@@ -2,6 +2,7 @@ package auth
 
 import (
 	"GolangCourse/advancedCourse/simpleHTTPserver/internal/user"
+	"GolangCourse/advancedCourse/simpleHTTPserver/pkg/di"
 	"errors"
 
 	"golang.org/x/crypto/bcrypt"
@@ -10,11 +11,12 @@ import (
 
 // AuthService выполняет регистрацию и проверку данных для входа через репозиторий пользователей.
 type AuthService struct {
-	UserRepository *user.UserRepository
+	UserRepository di.IUserRepository
 }
 
-// NewAuthService создаёт сервис с репозиторием пользователей.
-func NewAuthService(userRepository *user.UserRepository) *AuthService {
+// NewAuthService принимает реализацию репозитория от вызывающего кода.
+// HTTP-сервер передаёт репозиторий PostgreSQL, тесты могут подставить свой.
+func NewAuthService(userRepository di.IUserRepository) *AuthService {
 	return &AuthService{UserRepository: userRepository}
 }
 
