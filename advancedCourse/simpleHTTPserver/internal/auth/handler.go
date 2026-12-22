@@ -100,7 +100,7 @@ func (handler *AuthHandler) Register() http.HandlerFunc {
 		}
 
 		// При ошибке записи логируем причину: отправлять второй HTTP-ответ уже поздно.
-		if err = res.JSONRes(w, resAnswer, http.StatusOK); err != nil {
+		if err = res.JSONRes(w, resAnswer, http.StatusCreated); err != nil {
 			log.Println(err.Error())
 			return
 		}
